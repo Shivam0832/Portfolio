@@ -280,7 +280,26 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mag{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 
+/* hero buttons */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-size:13px;letter-spacing:.04em;text-decoration:none;border:1px solid var(--line-2);background:rgba(5,7,11,.55);color:var(--fg);position:relative;overflow:hidden;transition:color .3s,border-color .3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--phos);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.btn:hover{color:var(--void);border-color:var(--phos)}
+.btn:hover::before{transform:none}
+.btn.pri{background:var(--phos);color:var(--void);border-color:var(--phos);font-weight:700}
+.btn.pri::before{background:var(--fg)}
+/* marquee bands */
+.mq{position:relative;z-index:5;overflow:hidden;border-block:1px solid var(--line);padding-block:14px;background:rgba(5,7,11,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mq>div{display:flex;align-items:center;gap:36px;width:max-content;animation:mq 46s linear infinite;white-space:nowrap}
+.mq:nth-of-type(2)>div{animation-direction:reverse}
+.mq span{font-family:var(--display);font-weight:800;font-size:clamp(38px,6.5vw,92px);line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(228,243,236,.42)}
+.mq span.f{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--phos);-webkit-text-stroke:0}
+.mq i{font-style:normal;color:var(--phos);font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
+
 @media (prefers-reduced-motion:reduce){
+  .mq>div{animation:none}
   html{scroll-behavior:auto}
   .grain,.scrollcue i{animation:none}
   body.ready .line>span{animation:none}
@@ -339,6 +358,7 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
       <h1 class="hero-name"><span class="line"><span class="scr">Shivam</span></span><span class="line"><span class="scr">Shinde</span></span></h1>
       <p class="hero-sub"><span class="line"><span>builds software, then breaks it.</span></span></p>
       <p class="lede">Full-stack developer and <strong>EC-Council Certified Ethical Hacker</strong>. Final-year Computer Science at <strong>VIT Bhopal</strong>, looking for 2027 internships.</p>
+      <div class="cta"><a class="btn pri" href="#c2">View my work <span aria-hidden="true">→</span></a><a class="btn" href="Shivam_Shinde_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↓</a><a class="btn" href="#c6">Get in touch</a></div>
       <div class="hero-meta"><span>threat intel</span><span>full-stack products</span><span>application security</span></div>
       <div class="scrollcue"><i></i>Scroll to enter</div>
     </div>
@@ -359,6 +379,8 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
     </div></div>
   </section>
 
+  <div class="mq" aria-hidden="true"><div><span>Build it</span><i>✦</i><span class="f">then break it</span><i>✦</i><span>Ship it</span><i>✦</i><span class="f">then harden it</span><i>✦</i><span>Test it</span><i>✦</i><span class="f">then trust it</span><i>✦</i><span>Build it</span><i>✦</i><span class="f">then break it</span><i>✦</i><span>Ship it</span><i>✦</i><span class="f">then harden it</span><i>✦</i><span>Test it</span><i>✦</i><span class="f">then trust it</span><i>✦</i></div></div>
+
   <!-- 02 -->
   <section class="ch" id="c2" data-name="Work">
     <div class="inner">
@@ -375,7 +397,7 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
               <li>Leakage-tested model ladder from name-only rules to XGBoost and GraphSAGE over shared infrastructure, with a live FastAPI dashboard and a Neo4j graph.</li>
             </ul>
             <div class="jside">
-              <div class="nums"><div><b>190</b><span>tests</span></div><div><b>6</b><span>DNS checks</span></div><div><b>6</b><span>model rungs</span></div></div>
+              <div class="nums"><div><b>227</b><span>tests</span></div><div><b>6</b><span>DNS checks</span></div><div><b>6</b><span>model rungs</span></div></div>
               <div class="tags"><span>Python</span><span>asyncio</span><span>PostgreSQL</span><span>Neo4j</span><span>XGBoost</span><span>PyTorch</span><span>FastAPI</span></div>
               <div class="links"><span class="m">private repo · demo on request</span></div>
             </div>
@@ -388,10 +410,10 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
               <li>Ships as a Windows installer (Tauri) and an installable web app that works with no internet.</li>
               <li>Comes loaded with 2,45,890 Indian medicines, searchable by brand or salt, with the cheapest same-salt substitutes first.</li>
               <li>Encrypts patient details and backups, signs the audit log with the store key, and enforces Schedule H/H1/X rules at billing.</li>
-              <li>192 unit tests plus Playwright browser and accessibility tests, with CodeQL scanning in CI.</li>
+              <li>200+ unit tests plus Playwright browser and accessibility tests, with CodeQL scanning in CI.</li>
             </ul>
             <div class="jside">
-              <div class="nums"><div><b>2.45L</b><span>medicines</span></div><div><b>192</b><span>tests</span></div><div><b>5</b><span>roles</span></div></div>
+              <div class="nums"><div><b>2.45L</b><span>medicines</span></div><div><b>200+</b><span>tests</span></div><div><b>5</b><span>roles</span></div></div>
               <div class="tags"><span>React 19</span><span>TypeScript</span><span>Tauri 2</span><span>IndexedDB</span><span>Tailwind</span><span>Playwright</span></div>
               <div class="links"><span class="m">private repo · demo on request</span></div>
             </div>
@@ -514,6 +536,8 @@ body.matrix .shade{opacity:.45;transition:opacity 1s}
       </div>
     </div>
   </section>
+
+  <div class="mq" aria-hidden="true"><div><span>Python</span><i>✦</i><span class="f">React</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span class="f">FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span class="f">Node.js</span><i>✦</i><span>AWS</span><i>✦</i><span class="f">Linux</span><i>✦</i><span>OWASP</span><i>✦</i><span class="f">DNS</span><i>✦</i><span>Python</span><i>✦</i><span class="f">React</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span class="f">FastAPI</span><i>✦</i><span>TypeScript</span><i>✦</i><span class="f">Node.js</span><i>✦</i><span>AWS</span><i>✦</i><span class="f">Linux</span><i>✦</i><span>OWASP</span><i>✦</i><span class="f">DNS</span><i>✦</i></div></div>
 
   <!-- 05 -->
   <section class="ch" id="c5" data-name="Credentials">
@@ -717,7 +741,14 @@ if(fine && !reduce){
     b.addEventListener("pointermove",function(e){ var r=b.getBoundingClientRect(); b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.28).toFixed(1)+"px,"+((e.clientY-r.top-r.height/2)*.35).toFixed(1)+"px)"; });
     b.addEventListener("pointerleave",function(){ b.style.transform=""; });
   });
-  [].forEach.call(document.querySelectorAll("details.job summary"),function(sm){ var jt=sm.querySelector(".jt"); sm.addEventListener("pointerenter",function(){ scramble(jt,520); }); });
+  [].forEach.call(document.querySelectorAll("details.job summary"),function(sm){ var jt=sm.querySelector(".jt"); sm.addEventListener("pointerenter",function(){ scramble(jt,520); if(GL&&GL.pulse) GL.pulse(.28); }); });
+}
+if(fine && !reduce){
+  [].forEach.call(document.querySelectorAll(".term"),function(c){
+    c.classList.add("tilt"); var par=c.parentElement; par.style.perspective="1100px";
+    par.addEventListener("pointermove",function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.transform="rotateY("+(x*7).toFixed(2)+"deg) rotateX("+(-y*6).toFixed(2)+"deg)"; });
+    par.addEventListener("pointerleave",function(){ c.style.transform=""; });
+  });
 }
 var clk=document.getElementById("clock");
 function tickClock(){ try{ clk.textContent=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata",hour12:false}); }catch(e){ clk.textContent=new Date().toTimeString().slice(0,8); } }
