@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libra: Library management with server-enforced roles. | Shivam Shinde</title>
+<meta name="description" content="22 REST APIs with bcrypt and JWT login and access for 3 roles enforced on the server. Then I attacked it and fixed what broke.">
+<meta name="author" content="Shivam Shinde">
+<meta name="theme-color" content="#2741d0">
+<link rel="canonical" href="https://shivam0832.github.io/Portfolio/projects/libra/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Libra: Library management with server-enforced roles. | Shivam Shinde">
+<meta property="og:description" content="22 REST APIs with bcrypt and JWT login and access for 3 roles enforced on the server. Then I attacked it and fixed what broke.">
+<meta property="og:url" content="https://shivam0832.github.io/Portfolio/projects/libra/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body id="top" class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="../../" aria-label="Shivam Shinde, home"><span class="mark" aria-hidden="true">S</span><span>Shivam Shinde</span></a>
+  <nav class="links" id="nav-links" aria-label="Main"><a href="../../#work">Work</a><a href="../../#findings">Findings</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+  <div class="nav-end">
+    <a class="btn btn-solid btn-sm" href="../../resume/">Résumé</a>
+    <button class="menu" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="case-head">
+    <a class="back" href="../../#w-libra">All work</a>
+    <h1>Libra</h1>
+    <p class="case-line">Library management with server-enforced roles.</p>
+    <p class="status">Open source.</p>
+    <ul class="stack" aria-label="Built with"><li>Node.js</li><li>Express</li><li>SQLite</li><li>JWT</li><li>Helmet/CSP</li></ul>
+    <div class="row-links"><a class="btn" href="https://github.com/Shivam0832/lib-manage" target="_blank" rel="noopener">Source <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
+  </header>
+  <div class="case-art art">
+<svg viewBox="0 0 480 340" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+  <path d="M30 290 H450" />
+  <rect x="50" y="110" width="34" height="180"/><rect x="88" y="90" width="28" height="200"/>
+  <rect x="120" y="130" width="40" height="160"/><rect x="164" y="80" width="30" height="210"/>
+  <rect x="198" y="120" width="36" height="170"/><path d="M240 290 L270 106 L298 112 L270 290"/>
+  <path d="M60 140 h14 M96 120 h12 M130 160 h20 M172 110 h14 M208 150 h16" opacity=".6"/>
+  <rect x="340" y="170" width="90" height="74" rx="6"/>
+  <path d="M356 170 V146 a 29 29 0 0 1 58 0 V170"/>
+  <circle cx="385" cy="200" r="7"/><path d="M385 207 V224"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" stroke="none" opacity=".75">
+    <text x="322" y="272">role: from database</text>
+  </g>
+  <path class="red" d="M322 92 L448 92" stroke-width="2"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="10.5" stroke="none" class="red-fill"><text x="322" y="86">|| "dev-secret"</text></g>
+</svg><p class="pen pen-note">anyone could sign an admin token</p></div>
+  <dl class="figs figs-big"><div><dt>22</dt><dd>REST APIs</dd></div><div><dt>72</dt><dd>parameterized SQL queries</dd></div><div><dt>3</dt><dd>roles</dd></div><div><dt>11</dt><dd>API tests</dd></div></dl>
+  <section class="case-sec"><h2>The problem</h2><p class="case-p">A library system holds member data and controls who can change the catalogue, so access rules have to hold on the server, not just in the interface.</p></section>
+  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Built 22 REST APIs with bcrypt password hashing, JWT login and server-enforced access for 3 roles.</li><li>Found and fixed a token-forgery flaw and a stored XSS flaw in my own code.</li><li>Parameterized all 72 SQL queries against SQL injection, and used transactions to keep book stock exact.</li><li>11 API tests covering access control, data integrity and fines.</li></ul></section>
+  <section class="case-sec"><h2>How it works</h2><ol class="flow" style="--n:4"><li><strong>Sign in</strong><span>bcrypt-checked password, then a signed JWT.</span></li><li><strong>Authorize</strong><span>The user is re-read from the database on every request.</span></li><li><strong>Act</strong><span>Parameterized queries inside transactions.</span></li><li><strong>Render</strong><span>Escaped output behind a Content Security Policy.</span></li></ol></section>
+  <section class="case-sec"><h2>Decisions</h2><div class="decs"><div class="dec"><h3>No fallback secret</h3><p>Production refuses to start without a strong JWT secret. Local development gets a random one per boot.</p></div><div class="dec"><h3>Roles come from the database</h3><p>Reading the role from the token let a suspended user keep access until it expired, so the user is re-read on every request.</p></div></div></section>
+  <nav class="case-next" aria-label="Next project"><span>Next project</span><a href="../../projects/threatweave/">ThreatWeave</a><p>Spots phishing and malware domains before the blocklists do.</p></nav>
+</main>
+<footer class="foot">
+  <p>© 2026 Shivam Shinde. Built by hand, no framework.</p>
+  <p>The 3D version of this site still lives <a href="../../classic/">here</a>.</p>
+  <a href="#top" class="totop">Back to top</a>
+</footer>
+<script src="../../assets/site.js?v=3" defer></script>
+</body>
+</html>

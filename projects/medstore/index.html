@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedStore: Offline billing, stock and GST software for Indian chemists. | Shivam Shinde</title>
+<meta name="description" content="A pharmacy counter app that works with no internet: billing, stock, GST and a catalogue of every Indian medicine, shipped as a Windows installer and an installable web app.">
+<meta name="author" content="Shivam Shinde">
+<meta name="theme-color" content="#2741d0">
+<link rel="canonical" href="https://shivam0832.github.io/Portfolio/projects/medstore/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MedStore: Offline billing, stock and GST software for Indian chemists. | Shivam Shinde">
+<meta property="og:description" content="A pharmacy counter app that works with no internet: billing, stock, GST and a catalogue of every Indian medicine, shipped as a Windows installer and an installable web app.">
+<meta property="og:url" content="https://shivam0832.github.io/Portfolio/projects/medstore/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../../assets/site.css?v=3">
+</head>
+<body id="top" class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="../../" aria-label="Shivam Shinde, home"><span class="mark" aria-hidden="true">S</span><span>Shivam Shinde</span></a>
+  <nav class="links" id="nav-links" aria-label="Main"><a href="../../#work">Work</a><a href="../../#findings">Findings</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav>
+  <div class="nav-end">
+    <a class="btn btn-solid btn-sm" href="../../resume/">Résumé</a>
+    <button class="menu" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="case-head">
+    <a class="back" href="../../#w-medstore">All work</a>
+    <h1>MedStore</h1>
+    <p class="case-line">Offline billing, stock and GST software for Indian chemists.</p>
+    <p class="status">Windows app and web app. Private repo, demo on request.</p>
+    <ul class="stack" aria-label="Built with"><li>React 19</li><li>TypeScript</li><li>Tauri 2</li><li>IndexedDB</li><li>Tailwind</li><li>Playwright</li></ul>
+    
+  </header>
+  <div class="case-art art">
+<svg viewBox="0 0 480 340" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+  <path d="M70 34 H250 V290 L235 300 L220 290 L205 300 L190 290 L175 300 L160 290 L145 300 L130 290 L115 300 L100 290 L85 300 L70 290 Z"/>
+  <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="currentColor" stroke="none" opacity=".75">
+    <text x="86" y="62">Paracetamol 650</text><text x="210" y="62">32.0</text>
+    <text x="86" y="86">Azithromycin 500</text><text x="210" y="86">71.5</text>
+    <text x="86" y="110">Cetirizine 10</text><text x="210" y="110">18.0</text>
+    <text x="86" y="134">Pantoprazole 40</text><text x="210" y="134">54.0</text>
+    <text x="86" y="182">CGST 6%</text><text x="210" y="182">10.5</text>
+    <text x="86" y="206">SGST 6%</text><text x="210" y="206">10.5</text>
+    <text x="86" y="246">Total</text><text x="204" y="246">196.5</text>
+  </g>
+  <path d="M86 156 H234 M86 224 H234" stroke-dasharray="3 4" opacity=".6"/>
+  <rect x="300" y="110" width="132" height="54" rx="27" transform="rotate(-24 366 137)"/>
+  <path d="M366 110 V164" transform="rotate(-24 366 137)"/>
+  <path d="M318 236 C 340 214, 392 214, 414 236 M334 252 C 350 238, 382 238, 398 252 M352 268 a 14 14 0 0 1 28 0" />
+  <circle cx="366" cy="280" r="3" fill="currentColor"/>
+  <path class="red" d="M308 296 L424 206" stroke-width="2.4"/>
+  <path class="red" d="M196 72 C 194 60, 246 58, 248 70 C 250 82, 200 82, 196 74" stroke-width="2"/>
+</svg><p class="pen pen-note">works when the internet doesn&#x27;t</p></div>
+  <dl class="figs figs-big"><div><dt>2,45,890</dt><dd>medicines in the catalogue</dd></div><div><dt>200+</dt><dd>unit and browser tests</dd></div><div><dt>5</dt><dd>user roles</dd></div><div><dt>0</dt><dd>internet needed</dd></div></dl>
+  <section class="case-sec"><h2>The problem</h2><p class="case-p">Small chemists bill all day on unreliable internet, and many tools stop working the moment the connection drops. Billing also has to follow drug-schedule rules and keep patient details private.</p></section>
+  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Ships as a Windows installer (Tauri) and an installable web app that works fully offline.</li><li>Comes loaded with 2,45,890 Indian medicines, searchable by brand or salt, with the cheapest same-salt substitutes listed first.</li><li>Encrypts patient details and backups, and signs the audit log with the store&#x27;s key.</li><li>Enforces Schedule H, H1 and X rules at billing, with 5 user roles.</li><li>Covers billing and stock logic with 200+ unit tests, plus Playwright browser and accessibility tests, with CodeQL scanning in CI.</li></ul></section>
+  <section class="case-sec"><h2>How it works</h2><ol class="flow" style="--n:4"><li><strong>Search</strong><span>Find a medicine by brand or salt; cheaper same-salt options come first.</span></li><li><strong>Bill</strong><span>Schedule rules and GST are applied at the counter.</span></li><li><strong>Record</strong><span>Stock updates and every action lands in a signed audit log.</span></li><li><strong>Protect</strong><span>Patient details and backups are encrypted on the device.</span></li></ol></section>
+  <section class="case-sec"><h2>Decisions</h2><div class="decs"><div class="dec"><h3>Offline first, not offline fallback</h3><p>All data lives in IndexedDB on the device, so a dropped connection never stops a sale.</p></div><div class="dec"><h3>One codebase, two installs</h3><p>Tauri wraps the same React app as a Windows installer, while the web build installs from the browser.</p></div><div class="dec"><h3>Rules at the point of sale</h3><p>Schedule H, H1 and X checks run during billing, where a mistake would actually happen.</p></div></div></section>
+  <nav class="case-next" aria-label="Next project"><span>Next project</span><a href="../../projects/agrisetu-ai/">AgriSetu AI</a><p>Farm-land leasing with crop and yield intelligence.</p></nav>
+</main>
+<footer class="foot">
+  <p>© 2026 Shivam Shinde. Built by hand, no framework.</p>
+  <p>The 3D version of this site still lives <a href="../../classic/">here</a>.</p>
+  <a href="#top" class="totop">Back to top</a>
+</footer>
+<script src="../../assets/site.js?v=3" defer></script>
+</body>
+</html>
