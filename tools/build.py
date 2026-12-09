@@ -290,7 +290,7 @@ def project_page(i, p):
     flow = "".join(f'<li><strong>{e(a)}</strong><span>{e(b)}</span></li>' for a, b in p["flow"])
     dec = "".join(f'<div class="dec"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in p["decisions"])
     links = project_links(p, base, case=False)
-    html = head(f"{p['name']}: {p['line']} | Shivam Shinde", p["summary"], base, f"projects/{p['slug']}/") + f"""<body id="top" class="case">
+    html = head(f"{p['name']}: {p['line'].rstrip('.')} | Shivam Shinde", p["summary"], base, f"projects/{p['slug']}/") + f"""<body id="top" class="case">
 {nav(base, False)}
 <main id="main">
   <header class="case-head">
