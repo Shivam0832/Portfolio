@@ -9,7 +9,7 @@ from content import (SITE_URL, EMAIL, LINKS, PROJECTS, FINDINGS, SKILLS, SKILL_P
 from art import ART  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "3"
+VERSION = "4"
 
 ARROW = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 
@@ -156,10 +156,11 @@ def home():
 <pre class="code" aria-label="Code before and after the fix"><code><span class="ln">1</span><span class="k">const</span> jwt = require(<span class="s">"jsonwebtoken"</span>);
 <span class="ln">2</span>
 <span class="ln old">3</span><span class="strike"><span class="k">const</span> JWT_SECRET = process.env.JWT_SECRET <span class="ring">|| <span class="s">"dev-secret-change-me"</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22 C 4 6, 92 2, 96 18 C 99 34, 20 38, 8 28 C 3 22, 10 12, 22 9"/></svg></span>;</span>
-<span class="ln add">+</span><span class="add-line" style="animation-delay:2.25s"><span class="k">if</span> (WEAK.includes(JWT_SECRET) || JWT_SECRET.length &lt; 16) {{</span>
-<span class="ln add">+</span><span class="add-line" style="animation-delay:2.43s">  <span class="k">if</span> (process.env.NODE_ENV === <span class="s">"production"</span>) process.exit(1);</span>
-<span class="ln add">+</span><span class="add-line" style="animation-delay:2.61s">  JWT_SECRET = crypto.randomBytes(32).toString(<span class="s">"hex"</span>);</span>
-<span class="ln add">+</span><span class="add-line" style="animation-delay:2.79s">}}</span></code></pre>
+<span class="ln add">+</span><span class="add-line" style="animation-delay:2.25s"><span class="k">let</span> JWT_SECRET = process.env.JWT_SECRET;</span>
+<span class="ln add">+</span><span class="add-line" style="animation-delay:2.43s"><span class="k">if</span> (WEAK.includes(JWT_SECRET) || JWT_SECRET.length &lt; 16) {{</span>
+<span class="ln add">+</span><span class="add-line" style="animation-delay:2.61s">  <span class="k">if</span> (process.env.NODE_ENV === <span class="s">"production"</span>) process.exit(1);</span>
+<span class="ln add">+</span><span class="add-line" style="animation-delay:2.79s">  JWT_SECRET = crypto.randomBytes(32).toString(<span class="s">"hex"</span>);</span>
+<span class="ln add">+</span><span class="add-line" style="animation-delay:2.97s">}}</span></code></pre>
       <p class="pen audit-note" aria-hidden="true">anyone could sign an admin token</p>
       <figcaption id="audit-cap">Finding F-01, from my audit of my own library app. The fallback secret meant a forgotten setting let anyone forge an admin login. Production now refuses to start without a strong secret.</figcaption>
     </figure>
