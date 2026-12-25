@@ -54,7 +54,7 @@ ART = {
   <path d="M150 60 L150 300 M290 60 L290 300" stroke-dasharray="2 6" opacity=".6"/>
   <g font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" stroke="none" opacity=".75">
     <text x="58" y="290">plot A</text><text x="196" y="290">plot B</text><text x="336" y="290">plot C</text>
-    <text x="300" y="52">predicted vs actual, 2019</text>
+    <text x="300" y="52">predicted vs actual, 2019–22</text>
   </g>
   <path d="M300 66 L320 64 L340 60 L360 61 L380 56 L400 54 L420 50"/>
   <path class="red" d="M300 70 L320 66 L340 66 L360 58 L380 60 L400 50 L420 54" stroke-width="2" stroke-dasharray="1 0"/>

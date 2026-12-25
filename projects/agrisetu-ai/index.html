@@ -12,7 +12,8 @@
 <meta property="og:title" content="AgriSetu AI: Farm-land leasing with crop and yield intelligence | Shivam Shinde">
 <meta property="og:description" content="Matches landowners with farmers who need land, then recommends crops, predicts yield and works out a fair income split.">
 <meta property="og:url" content="https://shivam0832.github.io/Portfolio/projects/agrisetu-ai/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://shivam0832.github.io/Portfolio/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,17 +50,17 @@
   <path d="M150 60 L150 300 M290 60 L290 300" stroke-dasharray="2 6" opacity=".6"/>
   <g font-family="IBM Plex Mono, monospace" font-size="10" fill="currentColor" stroke="none" opacity=".75">
     <text x="58" y="290">plot A</text><text x="196" y="290">plot B</text><text x="336" y="290">plot C</text>
-    <text x="300" y="52">predicted vs actual, 2019</text>
+    <text x="300" y="52">predicted vs actual, 2019–22</text>
   </g>
   <path d="M300 66 L320 64 L340 60 L360 61 L380 56 L400 54 L420 50"/>
   <path class="red" d="M300 70 L320 66 L340 66 L360 58 L380 60 L400 50 L420 54" stroke-width="2" stroke-dasharray="1 0"/>
   <path class="red" d="M168 172 C 166 150, 274 148, 276 172 C 278 196, 170 198, 168 176" stroke-width="2"/>
-</svg><p class="pen pen-note">tested on a year it never saw</p></div>
-  <dl class="figs figs-big"><div><dt>9.3%</dt><dd>error on held-out 2019 yields</dd></div><div><dt>400+</dt><dd>automated tests</dd></div><div><dt>94%</dt><dd>backend test coverage</dd></div><div><dt>3</dt><dd>apps</dd></div></dl>
+</svg><p class="pen pen-note">tested on years it never saw</p></div>
+  <dl class="figs figs-big"><div><dt>9.1%</dt><dd>median error, state-level back-test on 2019–22</dd></div><div><dt>500+</dt><dd>automated tests</dd></div><div><dt>94%</dt><dd>backend test coverage</dd></div><div><dt>3</dt><dd>apps</dd></div></dl>
   <section class="case-sec"><h2>The problem</h2><p class="case-p">Land leasing between owners and farmers is mostly informal, and neither side has a good estimate of what the land will produce. That makes a fair split hard to agree on.</p></section>
-  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Matches landowners with farmers who need land, then recommends crops for the plot.</li><li>Predicts yield with a model trained on government crop data, at 9.3% error on held-out 2019 yields.</li><li>Works out a fair income split from the predicted yield.</li><li>FastAPI and PostgreSQL backend with 96 tests and 94% coverage, React dashboards and a React Native app.</li><li>400+ automated tests across ML, backend and web, run in GitHub Actions.</li></ul></section>
+  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Matches landowners with farmers who need land, then recommends crops for the plot.</li><li>Predicts yield with a model trained on government crop data, with a 9.1% median error in a state-level back-test on 2019–22 yields it never saw. Single districts are harder: about 20%.</li><li>Works out a fair income split from the predicted yield.</li><li>FastAPI and PostgreSQL backend with 131 tests and 94% coverage, React dashboards and a React Native app.</li><li>500+ automated tests across ML, backend and web, run in GitHub Actions.</li></ul></section>
   <section class="case-sec"><h2>How it works</h2><ol class="flow" style="--n:4"><li><strong>Match</strong><span>Pair a landowner&#x27;s plot with a farmer looking for land.</span></li><li><strong>Recommend</strong><span>Suggest crops that suit the plot.</span></li><li><strong>Predict</strong><span>Estimate yield from government crop data.</span></li><li><strong>Split</strong><span>Turn the estimate into a fair income split for both sides.</span></li></ol></section>
-  <section class="case-sec"><h2>Decisions</h2><div class="decs"><div class="dec"><h3>Hold out a whole year</h3><p>The model was scored on 2019 yields it never trained on, which is closer to real use than a random split.</p></div><div class="dec"><h3>Three apps on one API</h3><p>Web dashboards and the mobile app share the FastAPI backend, so the logic lives in one tested place.</p></div></div></section>
+  <section class="case-sec"><h2>Decisions</h2><div class="decs"><div class="dec"><h3>Hold out whole years</h3><p>The model was scored on 2019–22 yields it never trained on, which is closer to real use than a random split.</p></div><div class="dec"><h3>Three apps on one API</h3><p>Web dashboards and the mobile app share the FastAPI backend, so the logic lives in one tested place.</p></div></div></section>
   <nav class="case-next" aria-label="Next project"><span>Next project</span><a href="../../projects/quantlab/">QuantLab</a><p>Trading research, market replay and paper trading.</p></nav>
 </main>
 <footer class="foot">
