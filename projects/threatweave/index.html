@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ThreatWeave: Spots phishing and malware domains before the blocklists do | Shivam Shinde</title>
+<title>ThreatWeave: Built to spot phishing and malware domains before the blocklists do | Shivam Shinde</title>
 <meta name="description" content="Watches every new HTTPS certificate as it is issued, keeps the domains that look like phishing, and measures whether it flagged them before the public blocklists did.">
 <meta name="author" content="Shivam Shinde">
 <meta name="theme-color" content="#2741d0">
 <link rel="canonical" href="https://shivam0832.github.io/Portfolio/projects/threatweave/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ThreatWeave: Spots phishing and malware domains before the blocklists do | Shivam Shinde">
+<meta property="og:title" content="ThreatWeave: Built to spot phishing and malware domains before the blocklists do | Shivam Shinde">
 <meta property="og:description" content="Watches every new HTTPS certificate as it is issued, keeps the domains that look like phishing, and measures whether it flagged them before the public blocklists did.">
 <meta property="og:url" content="https://shivam0832.github.io/Portfolio/projects/threatweave/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://shivam0832.github.io/Portfolio/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,8 +35,8 @@
   <header class="case-head">
     <a class="back" href="../../#w-threatweave">All work</a>
     <h1>ThreatWeave</h1>
-    <p class="case-line">Spots phishing and malware domains before the blocklists do.</p>
-    <p class="status">Collecting data. Private repo, demo on request.</p>
+    <p class="case-line">Built to spot phishing and malware domains before the blocklists do.</p>
+    <p class="status">Collecting data now; first model training is planned for January 2027. Private repo, demo on request.</p>
     <ul class="stack" aria-label="Built with"><li>Python</li><li>asyncio</li><li>PostgreSQL</li><li>Neo4j</li><li>FastAPI</li><li>XGBoost</li><li>PyTorch</li></ul>
     
   </header>
@@ -60,10 +61,10 @@
   </g>
   <path d="M360 286 L362 186" stroke-dasharray="3 5" opacity=".6"/>
 </svg><p class="pen pen-note">flagged before it was blocklisted?</p></div>
-  <dl class="figs figs-big"><div><dt>227</dt><dd>automated tests</dd></div><div><dt>6</dt><dd>DNS checks over 7 days</dd></div><div><dt>4</dt><dd>threat feeds compared</dd></div><div><dt>6</dt><dd>model rungs</dd></div></dl>
+  <dl class="figs figs-big"><div><dt>400+</dt><dd>automated tests</dd></div><div><dt>6</dt><dd>DNS checks over 7 days</dd></div><div><dt>4</dt><dd>threat feeds compared</dd></div><div><dt>6</dt><dd>model rungs</dd></div></dl>
   <section class="case-sec"><h2>The problem</h2><p class="case-p">A phishing domain is usually live for hours or days before it lands on a blocklist, and those first hours are when it does the most damage. ThreatWeave asks a measurable question: can a domain be flagged from public signals before the blocklists catch it?</p></section>
-  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Streams new TLS certificates from Certificate Transparency logs in real time and keeps domains that look like phishing, plus every newly registered one.</li><li>Resolves each suspect&#x27;s DNS records (A, CNAME, NS, MX) 6 times over 7 days, and adds hosting network (ASN), country and registrar data from RDAP.</li><li>Measures detection lead time against URLhaus, ThreatFox, OpenPhish and CERT Polska: was the domain on the watch list before it was blocklisted?</li><li>Runs a leakage-tested model ladder, from name-only rules up to XGBoost and GraphSAGE over shared infrastructure.</li><li>Stores every observation in PostgreSQL and a Neo4j graph of shared infrastructure, with a live FastAPI dashboard and 227 automated tests in GitHub Actions CI.</li></ul></section>
-  <section class="case-sec"><h2>How it works</h2><ol class="flow" style="--n:6"><li><strong>Watch</strong><span>Read the Certificate Transparency stream as certificates are issued.</span></li><li><strong>Filter</strong><span>Keep lookalike names and newly registered domains.</span></li><li><strong>Enrich</strong><span>Re-resolve DNS 6 times over 7 days; add ASN, country and RDAP registrar.</span></li><li><strong>Compare</strong><span>Check four threat feeds to see who flagged the domain first.</span></li><li><strong>Score</strong><span>Climb the model ladder from simple rules to graph models.</span></li><li><strong>Show</strong><span>Write to PostgreSQL and Neo4j; surface it on the dashboard.</span></li></ol></section>
+  <section class="case-sec"><h2>What I built</h2><ul class="built"><li>Streams new TLS certificates from Certificate Transparency logs in real time and keeps domains that look like phishing, plus every newly registered one.</li><li>Resolves each suspect&#x27;s DNS records (A, CNAME, NS, MX) 6 times over 7 days, and adds hosting network (ASN), country and registrar data from RDAP.</li><li>Measures detection lead time against URLhaus, ThreatFox, OpenPhish and CERT Polska: was the domain on the watch list before it was blocklisted?</li><li>Has a leakage-tested training pipeline ready, from name-only rules up to XGBoost and GraphSAGE over shared infrastructure. It trains once enough labelled data has been collected.</li><li>Stores every observation in PostgreSQL and a Neo4j graph of shared infrastructure, with a live FastAPI dashboard and 400+ automated tests in GitHub Actions CI.</li></ul></section>
+  <section class="case-sec"><h2>How it works</h2><ol class="flow" style="--n:6"><li><strong>Watch</strong><span>Read the Certificate Transparency stream as certificates are issued.</span></li><li><strong>Filter</strong><span>Keep lookalike names and newly registered domains.</span></li><li><strong>Enrich</strong><span>Re-resolve DNS 6 times over 7 days; add ASN, country and RDAP registrar.</span></li><li><strong>Compare</strong><span>Check four threat feeds to see who flagged the domain first.</span></li><li><strong>Score</strong><span>Next step: train the model ladder, from simple rules to graph models.</span></li><li><strong>Show</strong><span>Write to PostgreSQL and Neo4j; surface it on the dashboard.</span></li></ol></section>
   <section class="case-sec"><h2>Decisions</h2><div class="decs"><div class="dec"><h3>Lead time is the headline number</h3><p>A detector that only agrees with blocklists adds nothing. Comparing timestamps against four feeds shows whether it actually got there first.</p></div><div class="dec"><h3>Look again, over a week</h3><p>Phishing infrastructure moves quickly, so one DNS lookup is a snapshot. Six lookups over seven days show how a domain&#x27;s hosting changes.</p></div><div class="dec"><h3>A graph for shared infrastructure</h3><p>Bad domains often share name servers, hosts and registrars. Neo4j makes those links queryable, and they feed the graph model.</p></div><div class="dec"><h3>Test for leakage</h3><p>Every rung of the model ladder is checked so it cannot learn from information that would only exist after a domain was blocklisted.</p></div></div></section>
   <nav class="case-next" aria-label="Next project"><span>Next project</span><a href="../../projects/medstore/">MedStore</a><p>Offline billing, stock and GST software for Indian chemists.</p></nav>
 </main>

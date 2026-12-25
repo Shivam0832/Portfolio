@@ -30,7 +30,8 @@ def head(title, desc, base, path, extra=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE_URL}assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{base}assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,7 +82,7 @@ def project_links(p, base, case=True):
     if case:
         out.append(f'<a class="btn btn-solid" href="{base}projects/{p["slug"]}/">Read the case study</a>')
     if p.get("live"):
-        out.append(f'<a class="btn" href="{p["live"]}" target="_blank" rel="noopener">Live demo {ARROW}</a>')
+        out.append(f'<a class="btn" href="{p["live"]}" target="_blank" rel="noopener">{e(p.get("live_label", "Live demo"))} {ARROW}</a>')
     if p.get("source"):
         out.append(f'<a class="btn" href="{p["source"]}" target="_blank" rel="noopener">Source {ARROW}</a>')
     return "".join(out)
@@ -186,7 +187,7 @@ def home():
   <section class="sec" id="findings" aria-labelledby="findings-title">
     <div class="sec-head">
       <h2 id="findings-title">Findings log</h2>
-      <p>I audit my own projects. Every issue below is patched and has a regression test. Open one to see what went wrong.</p>
+      <p>I audit my own projects. Every issue below is patched, and the four bugs have regression tests. Open one to see what went wrong.</p>
     </div>
     <div class="findings">{findings}
     </div>
@@ -237,7 +238,7 @@ def home():
     <div class="about">
       <div class="about-text">
         <p class="about-lede">One person, both sides of the wire. I like owning a product end to end, and I like finding out how it fails before someone else does.</p>
-        <p>I'm a final-year Computer Science student at VIT Bhopal and an EC-Council Certified Ethical Hacker. My projects range from a real-time phishing detector to offline pharmacy software, and each one gets the same treatment: build it properly, attack it, fix what breaks and prove it with tests. I'm looking for software engineering, cloud support and security internships for 2027.</p>
+        <p>I'm a final-year Computer Science student at VIT Bhopal and an EC-Council Certified Ethical Hacker. My projects range from a real-time phishing detector to offline pharmacy software, and each one gets the same treatment: build it properly, attack it, fix what breaks and prove it with tests. I graduate in 2027 and I'm looking for full-time roles and internships in software engineering, cloud support and security.</p>
         <ol class="loop">
           <li><strong>Build it.</strong> Database, API, interface, tests and deployment.</li>
           <li><strong>Break it.</strong> Forged tokens, injected scripts, malformed requests.</li>
@@ -264,7 +265,7 @@ def home():
 </main>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <p class="contact-k">Open to internships for 2027</p>
+  <p class="contact-k">Open to full-time roles and internships, graduating 2027</p>
   <h2 id="contact-title">Got something worth building? <span class="pen">Or breaking?</span></h2>
   <div class="contact-mail">
     <a href="mailto:{EMAIL}">{EMAIL}</a>
@@ -325,7 +326,7 @@ def sheet(key, r):
             live, code = links
             parts = []
             if live:
-                parts.append(f'Live: <a href="https://{live}">{live}</a>')
+                parts.append(f'Site: <a href="https://{live}">{live}</a>')
             if code:
                 parts.append(f'Code: <a href="https://{code}">{code}</a>')
             link_html = f'<p class="r-sub">{" | ".join(parts)}</p>'
